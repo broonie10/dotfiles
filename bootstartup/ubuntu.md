@@ -20,7 +20,7 @@ sudo apt install build-essential
 ## Basics
 
 ```bash
-sudo apt install -y openssh-server openssh-client tmux tshark net-tools telnet hping3 nmap arping sshfs git curl wget lazygit sshpass
+sudo apt install -y openssh-server openssh-client tmux tshark net-tools telnet hping3 nmap arping sshfs git curl wget lazygit sshpass ipmitool
 sudo apt install -y htop btop fastfetch wireshark screen libcurl4-openssl-dev libxml2-dev
 sudo apt install -y netcat-traditional traceroute
 sudo apt install -y vlc ifstat
