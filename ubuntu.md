@@ -97,41 +97,6 @@ git config --global diff.tool meld
 git config --global difftool.prompt false
 ```
 
-## Docker
-
-```bash
-sudo apt remove $(dpkg --get-selections docker.io docker-compose docker-compose-v2 docker-doc podman-docker containerd runc | cut -f1)
-
-```
-
-```bash
-# Add Docker's official GPG key:
-sudo apt update
-sudo apt install ca-certificates curl
-sudo install -m 0755 -d /etc/apt/keyrings
-sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
-sudo chmod a+r /etc/apt/keyrings/docker.asc
-
-# Add the repository to Apt sources:
-sudo tee /etc/apt/sources.list.d/docker.sources <<EOF
-Types: deb
-URIs: https://download.docker.com/linux/ubuntu
-Suites: $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}")
-Components: stable
-Signed-By: /etc/apt/keyrings/docker.asc
-EOF
-
-sudo apt update
-```
-
-```bash
- sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
- sudo systemctl status docker
- sudo docker run hello-world
- sudo groupadd docker
- sudo usermod -aG docker $USER
-```
-
 # Fonts
 
 ```
@@ -146,47 +111,19 @@ rm ComicShannsMono.zip
 
 ## Tmux
 
-```bash
-[tmux](https://github.com/broonie10/dotfiles/blob/main/tmux.md)
-```
+[tmux](tmux.md)
 
 ## Yazi
 
-```bash
-# Setup config from: https://github.com/EngrArsalanPervez/yazi_kitty
-```
+[yazi](yazi.md)
 
 ## Alacritty
 
-```bash
-# Setup config from: https://github.com/EngrArsalanPervez/alacritty
-```
+[alacritty](alacritty.md)
 
 ## Kitty
 
-```bash
-# Setup config from: https://github.com/EngrArsalanPervez/kitty
-```
-
-## Starship
-
-```bash
-curl -sS https://starship.rs/install.sh | sh
-echo 'eval "$(starship init bash)"' >> ~/.bashrc
-source ~/.bashrc
-```
-
-## AutoCompletion
-
-```bash
-sudo apt install bash-completion
-mkdir -p ~/.local/share/blesh
-curl -L https://github.com/akinomyoga/ble.sh/releases/download/nightly/ble-nightly.tar.xz | tar xJf - -C ~/.local/share/blesh --strip-components=1
-echo '[[ $- == *i* ]] && source ~/.local/share/blesh/ble.sh' >> ~/.bashrc
-source ~/.bashrc
-ble-update
-# ble-detach
-```
+[kitty](kitty.md)
 
 # Lazyvim
 
@@ -312,4 +249,59 @@ glpat-olmmJhM9dbCzB0oE6Z7naW86MQp1OjcH.01.0w07oaeep
 
 ```bash
 192.168.0.1 example.com
+```
+
+## Docker
+
+```bash
+sudo apt remove $(dpkg --get-selections docker.io docker-compose docker-compose-v2 docker-doc podman-docker containerd runc | cut -f1)
+
+```
+
+```bash
+# Add Docker's official GPG key:
+sudo apt update
+sudo apt install ca-certificates curl
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+
+# Add the repository to Apt sources:
+sudo tee /etc/apt/sources.list.d/docker.sources <<EOF
+Types: deb
+URIs: https://download.docker.com/linux/ubuntu
+Suites: $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}")
+Components: stable
+Signed-By: /etc/apt/keyrings/docker.asc
+EOF
+
+sudo apt update
+```
+
+```bash
+ sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+ sudo systemctl status docker
+ sudo docker run hello-world
+ sudo groupadd docker
+ sudo usermod -aG docker $USER
+```
+
+## Starship
+
+```bash
+curl -sS https://starship.rs/install.sh | sh
+echo 'eval "$(starship init bash)"' >> ~/.bashrc
+source ~/.bashrc
+```
+
+## AutoCompletion
+
+```bash
+sudo apt install bash-completion
+mkdir -p ~/.local/share/blesh
+curl -L https://github.com/akinomyoga/ble.sh/releases/download/nightly/ble-nightly.tar.xz | tar xJf - -C ~/.local/share/blesh --strip-components=1
+echo '[[ $- == *i* ]] && source ~/.local/share/blesh/ble.sh' >> ~/.bashrc
+source ~/.bashrc
+ble-update
+# ble-detach
 ```
