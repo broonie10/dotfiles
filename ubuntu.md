@@ -147,7 +147,7 @@ rm ComicShannsMono.zip
 ## Tmux
 
 ```bash
-# Setup config from: https://github.com/EngrArsalanPervez/tmux
+[tmux](https://github.com/broonie10/dotfiles/blob/main/tmux.md)
 ```
 
 ## Yazi
@@ -162,7 +162,6 @@ rm ComicShannsMono.zip
 # Setup config from: https://github.com/EngrArsalanPervez/alacritty
 ```
 
-
 ## Kitty
 
 ```bash
@@ -176,7 +175,6 @@ curl -sS https://starship.rs/install.sh | sh
 echo 'eval "$(starship init bash)"' >> ~/.bashrc
 source ~/.bashrc
 ```
-
 
 ## AutoCompletion
 
@@ -255,7 +253,6 @@ return {
   },
 }
 ```
-
 
 ## Grub: IOMMU / Hugepages (256GB on each socket)
 
