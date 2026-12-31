@@ -66,9 +66,9 @@ fd
 
 ```bash
 cd Downloads
-wget https://go.dev/dl/go1.25.6.linux-amd64.tar.gz
+wget https://go.dev/dl/go1.27.5.linux-amd64.tar.gz
 sudo -s
-rm -rf /usr/local/go && tar -C /usr/local -xzf go1.25.6.linux-amd64.tar.gz
+rm -rf /usr/local/go && tar -C /usr/local -xzf go1.27.5.linux-amd64.tar.gz
 
 # with and with sudo
 mkdir -p ~/go/{bin,pkg,src}
@@ -83,7 +83,7 @@ source ~/.bashrc
 
 ```bash
 cd Downloads
-wget https://github.com/neovim/neovim/releases/download/v0.11.5/nvim-linux-x86_64.appimage
+wget https://github.com/neovim/neovim/releases/download/v0.13.0/nvim-linux-x86_64.appimage
 sudo chmod 777 nvim-linux-x86_64.appimage
 sudo cp nvim-linux-x86_64.appimage /usr/bin/nvim
 ```
@@ -127,69 +127,7 @@ rm ComicShannsMono.zip
 
 # Lazyvim
 
-```
-rm -rf ~/.config/nvim
-rm -rf ~/.local/share/nvim
-rm -rf ~/.local/state/nvim
-rm -rf ~/.cache/nvim
-git clone https://github.com/LazyVim/starter ~/.config/nvim
-rm -rf ~/.config/nvim/.git
-nvim
-
-coding.blink
-coding.mini-surround
-coding.yanky
-dap.core
-editor.aerial
-editor.dial
-editor.inc-rename
-editor.outline
-editor.overseer
-editor.refactoring
-editor.snacks_explorer
-editor.snacks_picker
-formatting.prettier
-test.core
-ui.dashboard-nvim
-util.dot
-util.gitui
-util.mini-hipatterns
-
-# Enabled Languages: (11)
-lang.clangd
-lang.cmake
-lang.docker
-lang.git
-lang.go
-lang.json
-lang.markdown
-lang.python
-lang.sql
-lang.toml
-lang.yaml
-```
-
-## Lazyvim ColorScheme
-
-```bash
-# nvim ~/.config/nvim/lua/plugins/transparency.lua
-
-return {
-  {
-    "LazyVim/LazyVim",
-    opts = {
-      colorscheme = "cyberdream",
-    },
-  },
-
-  {
-    "scottmckendry/cyberdream.nvim",
-    opts = {
-      transparent = true,
-    },
-  },
-}
-```
+[lazyvim](lazyvim.md)
 
 ## Grub: IOMMU / Hugepages (256GB on each socket)
 
