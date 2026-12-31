@@ -138,27 +138,6 @@ sudo update-grub
 sudo reboot
 ```
 
-## X710 Firmware Update
-
-```bash
-URL: https://www.intel.com/content/www/us/en/download/18190/non-volatile-memory-nvm-update-utility-for-intel-ethernet-network-adapter-700-series.html
-
-mkdir bootstrap/x710/
-cd x710/
-download 700Series_NVMUpdatePackage_v9_56.zip
-unzip 700Series_NVMUpdatePackage_v9_56.zip
-tar -xzf 700Series_NVMUpdatePackage_v9_56_Linux.tar.gz
-cd 700Series/Linux_x64
-sudo ./nvmupdate64e -l
-#Tool execution completed with the following status: All operations completed successfully.
-
-# Verify
-ethtool -i ens785f0np0
-# firmware-version: 9.56 0x80010122 1.1747.0
-
-reboot
-```
-
 ## DPDK
 
 ```bash
@@ -181,12 +160,64 @@ git config --global user.name "usman.pervez"
 git token:
 glpat-olmmJhM9dbCzB0oE6Z7naW86MQp1OjcH.01.0w07oaeep
 
+# Generate SSH keys
+ sudo ssh-keygen -t ed25519 -C "usman.pervez@ngtl.git.com"
+# Register local to remote
+ sudo ssh-copy-id network@10.120.1.172
 ```
 
 ## /etc/hosts
 
 ```bash
 192.168.0.1 example.com
+```
+
+## X710 Firmware Update
+
+```bash
+URL: https://www.intel.com/content/www/us/en/download/18190/non-volatile-memory-nvm-update-utility-for-intel-ethernet-network-adapter-700-series.html
+
+mkdir bootstrap/x710/
+cd x710/
+download 700Series_NVMUpdatePackage_v9_56.zip
+unzip 700Series_NVMUpdatePackage_v9_56.zip
+tar -xzf 700Series_NVMUpdatePackage_v9_56_Linux.tar.gz
+cd 700Series/Linux_x64
+sudo ./nvmupdate64e -l
+#Tool execution completed with the following status: All operations completed successfully.
+
+# Verify
+ethtool -i ens785f0np0
+# firmware-version: 9.56 0x80010122 1.1747.0
+
+reboot
+```
+
+## Nvidia Mellanox Drivers
+
+```bash
+# OFED Drivers
+lspci | grep Mellanox
+Go to https://www.mellanox.com/products/infiniband-drivers/linux/mlnx_ofed
+Download compatible MLNX_OFED_LINUX_xxx-ubuntuXX-x86_64.tgz
+tar -zxvf MLNX_OFED_LINUX_xxx-ubuntuXX-x86_64.tgz
+cd MLNX_OFED_LINUX-xxx-ubuntuXX-x86_64
+sudo ./mlnxofedinstall --dpdk --force
+sudo /etc/init.d/openibd restart
+ibv_devinfo
+
+# mft Utilities
+Go to https://network.nvidia.com/products/adapter-software/firmware-tools/
+Download mft
+tar zxvf mft
+cd mft
+sudo ./install.sh
+sudo mst start
+sudo mst status -v
+
+# NIC Firmware Update
+sudo mlxfwmanager --update
+
 ```
 
 ## Docker
