@@ -118,7 +118,6 @@ return {
 
         -- Markdown
         "vale",
-        "harper-ls",
         "glow",
         "ltex-ls-plus",
 
