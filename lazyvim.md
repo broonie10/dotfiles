@@ -161,7 +161,10 @@ return {
 ```bash
 # nvim ~/.config/nvim/lua/config/keymaps.lua
 
-vim.keymap.set("n", "<leader>gg", function()
+vim.keymap.set("n", "<leader>gl", function()
   Snacks.terminal("lazygit")
-end, { desc = "Open LazyGit" })
+end, {
+  desc = "Open LazyGit",
+  silent = true,
+})
 ```
