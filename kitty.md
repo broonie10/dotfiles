@@ -1,6 +1,5 @@
 # kitty
 
-
 ## Install
 
 ```bash
@@ -10,7 +9,9 @@ sudo apt install kitty
 ## Settings
 
 ```bash
+# mkdir ~/.config/kitty
 # nvim ~/.config/kitty/kitty.conf
+# reload config: ctrl+shift+F5
 
 # ============================================================
 # KITTY — POWER USER CONFIG
@@ -52,10 +53,10 @@ resize_in_steps yes
 # dynamic_background_opacity yes
 
 # Background image (enable if desired)
-# background_image ~/.config/kitty/background/1.jpg
-# background_image_layout scaled
-# background_image_linear yes
-# background_tint 0.30
+background_image ~/.config/kitty/1.jpg
+background_image_layout scaled
+background_image_linear yes
+background_tint 0.30
 
 
 # ============================================================
