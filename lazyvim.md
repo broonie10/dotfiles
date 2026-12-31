@@ -156,7 +156,7 @@ return {
 }
 ```
 
-## Lazygit Keymap (Ctrl+gg)
+## Lazygit Keymap (Ctrl+lg)
 
 ```bash
 # nvim ~/.config/nvim/lua/config/keymaps.lua
